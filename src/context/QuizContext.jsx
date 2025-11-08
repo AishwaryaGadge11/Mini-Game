@@ -33,6 +33,8 @@ useEffect(()=>{
                   setCurrentIndex(currentIndex+1)
          }else{
             setFinished(true)
+         
+
          }
      }
      const checkAnswer =(ans)=>{
@@ -42,12 +44,18 @@ useEffect(()=>{
             nextQuestion()
          
      }
+     const resetQuiz = () => {
+  setCurrentIndex(0);
+  setScore(0);
+  setFinished(false);
+};
+
     
     
   return (
   <QuizContext.Provider
   value={{
-    checkAnswer,questions,currentIndex,finished,score
+    checkAnswer,questions,currentIndex,finished,score,nextQuestion,resetQuiz
   }}
   >
   {children}
